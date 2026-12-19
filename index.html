@@ -21,6 +21,20 @@ button{font:inherit}
 <body>
 
 <style>
+header.cover{background:var(--purple);color:#fff;padding:44px 24px 36px}
+header.cover .in{max-width:1200px;margin:0 auto}
+header.cover h1{color:#fff;font-size:clamp(30px,5vw,50px);margin:0 0 8px;font-weight:800}
+header.cover p{margin:0;font-size:clamp(17px,2.2vw,22px);opacity:.88}
+header.cover .by{margin-top:16px;font-size:16px;opacity:.75}
+@media (max-width:900px){header.cover{padding:34px 20px 28px}}
+</style>
+<header class="cover" id="top"><div class="in">
+<h1>Inside the American Healthcare System</h1>
+<p>Cultural competency training versus intersectionality barriers</p>
+<p class="by">Zuhaib A. Syed</p>
+</div></header>
+
+<style>
 .bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
 .bar .in{max-width:1200px;margin:0 auto;padding:8px 20px;display:flex;align-items:center;gap:14px}
 #toggle{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--tint);color:var(--purple);font-weight:700;cursor:pointer}
