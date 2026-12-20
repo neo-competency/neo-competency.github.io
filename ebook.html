@@ -10,7 +10,7 @@
 <style>
 :root{--purple:#5e2b97;--deep:#3f1c66;--ink:#2f2f33;--muted:#6b6b73;--line:#e4def0;--tint:#f6f2fb;--bg:#fff}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:16px}
+html{scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 "Source Sans 3","Source Sans Pro",system-ui,sans-serif}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 a{color:var(--purple)}
@@ -57,9 +57,9 @@ header.cover .by{margin-top:16px;font-size:16px;opacity:.75}
 #toggle svg{width:18px;height:18px}
 #where{color:var(--muted);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wrap{max-width:1200px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:290px minmax(0,1fr);gap:44px}
-nav.toc{position:sticky;top:61px;align-self:start;max-height:calc(100vh - 61px);overflow:auto;padding:20px 0 40px;font-size:15px}
+nav.toc{align-self:start;padding:20px 0 40px;font-size:15px}
 nav.toc ul{list-style:none;margin:0;padding:0}
-nav.toc details{border-top:1px solid var(--line);padding:6px 0}
+nav.toc details{padding:6px 0}
 nav.toc summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:8px 0;font-family:Raleway,sans-serif;font-weight:700;font-size:14px;color:var(--purple)}
 nav.toc summary::-webkit-details-marker{display:none}
 nav.toc summary::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s;flex:none}
@@ -67,7 +67,7 @@ nav.toc details[open]>summary::before{transform:rotate(45deg)}
 nav.toc a{display:block;text-decoration:none;color:var(--muted);padding:6px 10px;border-left:3px solid transparent;border-radius:0 6px 6px 0}
 nav.toc a:hover{color:var(--purple);background:var(--tint)}
 nav.toc a.on{color:var(--purple);border-left-color:var(--purple);background:var(--tint);font-weight:600}
-nav.toc .solo{border-top:1px solid var(--line);padding-top:8px}
+nav.toc .solo{padding-top:8px}
 nav.toc .solo a{font-family:Raleway,sans-serif;font-weight:700;font-size:14px;color:var(--purple)}
 main{padding:28px 0 60px;max-width:780px}
 main section.view[hidden]{display:none}
@@ -93,9 +93,11 @@ th{background:var(--purple);color:#fff;font-family:Raleway,sans-serif;font-size:
 th,td{padding:8px 10px;border:1px solid var(--line);text-align:center}
 th:first-child,td:first-child{text-align:left}
 tbody tr:nth-child(even){background:#faf8fd}
-.colophon{text-align:center;margin-top:40px;padding-top:24px;border-top:1px solid var(--line);color:var(--muted)}
+.colophon{text-align:center;margin-top:40px;padding-top:24px;color:var(--muted)}
+.chapter-toc ul{margin:8px 0 0}
+.chapter-toc li{margin:0 0 6px}
 .colophon p{margin:0 0 6px;font-size:17px}
-.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:48px;padding-top:20px;border-top:1px solid var(--line)}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:48px;padding-top:20px}
 .pn a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;min-height:44px}
 .pn a:hover{border-color:var(--purple);background:var(--tint)}
 .pn small{display:block;color:var(--muted);font-size:13px}
@@ -103,7 +105,7 @@ tbody tr:nth-child(even){background:#faf8fd}
 .pn .nx{text-align:right;grid-column:2}
 @media (max-width:900px){
  .wrap{grid-template-columns:minmax(0,1fr);gap:0}
- nav.toc{position:static;max-height:none;padding:8px 0 16px;border-bottom:1px solid var(--line)}
+ nav.toc{padding:8px 0 16px}
  main{padding-top:20px}
 }
 @media (max-width:600px){table{font-size:14px}th,td{padding:6px}.pn{grid-template-columns:1fr}.pn .nx{grid-column:1}}
@@ -2011,6 +2013,15 @@ href="https://doi.org/10.2147/AMEP.S147183">doi:10.2147/AMEP.S147183</a>.</li>
   d.innerHTML=(p?'<a class="pv" href="#'+p.id+'"><small>Previous</small><b>'+esc(title(p))+'</b></a>':'')+(n?'<a class="nx" href="#'+n.id+'"><small>Next</small><b>'+esc(title(n))+'</b></a>':'');
   v.appendChild(d);
   if(v.dataset.part){const k=document.createElement('p');k.className='kicker';const pv=document.getElementById(v.dataset.part);k.textContent=pv?title(pv):'';v.insertBefore(k,v.firstChild);}
+ });
+ // contents box under each chapter heading, listing its major headings
+ views.forEach(v=>{
+  if(v.classList.contains('part')) return;
+  const hs=[...v.querySelectorAll('section.level3 > h3')];
+  if(!hs.length) return;
+  const box=document.createElement('div'); box.className='callout-note chapter-toc';
+  box.innerHTML='<p><strong>In This Chapter</strong></p><ul>'+hs.map(h=>'<li><a href="#'+h.parentElement.id+'">'+esc(h.textContent.trim())+'</a></li>').join('')+'</ul>';
+  v.querySelector(':scope > h2').after(box);
  });
  const small=window.matchMedia('(max-width:900px)');
  let current=null;
