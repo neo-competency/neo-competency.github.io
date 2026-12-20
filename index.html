@@ -33,7 +33,6 @@ header.cover h1{color:#fff;font-size:clamp(30px,5vw,50px);margin:0 0 8px;font-we
 header.cover p{margin:0;font-size:clamp(17px,2.2vw,22px);opacity:.88}
 
 main{flex:1;width:100%;max-width:820px;margin:0 auto;padding:28px 20px 60px}
-section.view[hidden]{display:none}
 section.view>h2{font-size:clamp(28px,4vw,36px);color:var(--purple);margin:4px 0 18px;padding-bottom:14px;border-bottom:4px solid var(--purple)}
 h3{font-size:25px;margin:40px 0 12px}
 .callout-note{background:var(--tint);border-left:5px solid var(--purple);padding:16px 20px;margin:20px 0;border-radius:0 8px 8px 0}
@@ -61,11 +60,11 @@ h3{font-size:25px;margin:40px 0 12px}
 <body>
 
 <div class="bar"><div class="in">
-<a class="brand" href="#home">The Neo-Competency Initiative</a>
+<a class="brand" href="/">The Neo-Competency Initiative</a>
 <nav aria-label="Site">
-<a href="#home">Home</a>
-<a href="#about">About</a>
-<a href="#research">Research</a>
+<a class="on" aria-current="page" href="/">Home</a>
+<a href="/about">About</a>
+<a href="/research">Research</a>
 </nav>
 </div></div>
 
@@ -84,48 +83,7 @@ h3{font-size:25px;margin:40px 0 12px}
 </ul>
 </div>
 <div class="callout-note">
-<p><strong>New here?</strong> <a href="#about">Learn more</a> about the project, or explore some of our research.</p>
-</div>
-</section>
-
-<section id="about" class="view" hidden>
-<h2>About</h2>
-<p>The US healthcare system is infamous for a very specific reason: though it offers world-class healthcare, the country it belongs to is the only developed nation that lacks universal healthcare coverage.</p>
-<p>This means that if your employer does not offer a health insurance plan for you as a benefit of working there, the inability to pay monthly premiums, that could be $600 per person per month, can destroy you financially should anything unfortunate happen to you that requires unexpected medical attention, treatment, or any other form of medical care.</p>
-<p>Consequently, the unique nature of this double-edged sword makes it a viable and interesting focus for researchers.</p>
-<p>But this prominent, onerous issue present in the US healthcare system asks a much broader question, not just about the extent or accessibility of national healthcare, but about the quality and treatment, namely, the discrimination factor:</p>
-<p class="big">Is American healthcare fair for everyone?</p>
-<p>The Neo-Competency Initiative was founded in 2026 to explore the current existence of cultural competency training initiatives in hospitals and health networks nationally, as well as what can be improved upon to make the overall healthcare experience better for everyone in the future.</p>
-<h3>Contact</h3>
-<p>If you would like to inquire about the project, feel free to connect via email or LinkedIn.</p>
-<div class="row">
-<a class="btn" href="mailto:zebu4466@gmail.com">Email</a>
-<a class="btn ghost" href="http://linkedin.com/in/zuhaibsyed" target="_blank" rel="noopener">LinkedIn</a>
-</div>
-</section>
-
-<section id="research" class="view" hidden>
-<h2>Inside the American Healthcare System</h2>
-<p><em>Inside the American Healthcare System: Cultural Competency Training vs. Intersectionality Barriers</em> is the culminating research presentation by the Neo-Competency Initiative.</p>
-<p>It goes into detail about what cultural competency training is, how its quality impacts American healthcare in general, and what the scene really looks like. The original, private edition was prepared for a <em>Civics in Action</em> project, which is mandatory for all Massachusetts students at both the middle and high school levels. A revised edition has been published.</p>
-<div class="cards">
-<div class="card">
-<span class="tag">Recommended</span>
-<h4>Standard Edition</h4>
-<p>The revised edition which has been modified and revised for external usage and viewership.</p>
-<a class="btn" href="https://docs.google.com/presentation/d/1itY6Tf5snSCTCdoPU0NYAnBtaa5UJuVOh_7n_7xoPlQ/edit?usp=sharing" target="_blank" rel="noopener">Download PDF</a>
-</div>
-<div class="card">
-<span class="tag">New!</span>
-<h4>Ebook</h4>
-<p>View the presentation in an e-book format!</p>
-<a class="btn" href="ebook.html">Read the ebook</a>
-</div>
-</div>
-<h3>How to cite</h3>
-<p>You are welcome to use any information given in these presentations for your own purposes, provided you cite as follows:</p>
-<div class="callout-note cite">
-<p>Syed, Z. (2026, June 5). <em>Inside the American healthcare system: Cultural competency training versus intersectionality barriers</em>. <a href="https://drive.google.com/file/d/1ZW8_PQy7Ia_J4MWHX8aXGb4nBjquHnQS/view?usp=sharing" target="_blank" rel="noopener">https://drive.google.com/file/d/1ZW8_PQy7Ia_J4MWHX8aXGb4nBjquHnQS/view?usp=sharing</a>.</p>
+<p><strong>New here?</strong> <a href="/about">Learn more</a> about the project, or explore some of our research.</p>
 </div>
 </section>
 
@@ -136,23 +94,7 @@ h3{font-size:25px;margin:40px 0 12px}
 </footer>
 
 <script>
-{
- const views=[...document.querySelectorAll('section.view')];
- const links=[...document.querySelectorAll('.bar nav a')];
- const cover=document.getElementById('cover');
- const titles={home:'The Neo-Competency Initiative',about:'About · The Neo-Competency Initiative',research:'Research · The Neo-Competency Initiative'};
- const show=()=>{
-  let id=location.hash.slice(1);
-  if(!views.some(v=>v.id===id)) id='home';
-  views.forEach(v=>v.hidden=v.id!==id);
-  links.forEach(a=>{const on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');});
-  cover.hidden=id!=='home';
-  document.title=titles[id];
-  requestAnimationFrame(()=>window.scrollTo(0,0));
- };
- if('scrollRestoration' in history) history.scrollRestoration='manual';
- window.addEventListener('hashchange',show); show();
-}
+{const m={'#about':'/about','#research':'/research'}[location.hash];if(m)location.replace(m);}
 </script>
 </body>
 </html>
